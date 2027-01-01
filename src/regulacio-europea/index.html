@@ -4,14 +4,12 @@ title: "Regulació europea sobre microplàstics: normativa i timeline | micropla
 description: "Normativa de la UE sobre microplàstics: Directiva SUP, restricció ECHA i regulació BPA. Timeline 2019–2027, comparació internacional i impacte per a empreses."
 keywords: "regulacio microplastics europa, directiva plastics un sol us, ECHA microplastics, normativa BPA ftalats, SUP directiva"
 schema_type: "WebPage"
+breadcrumb:
+  - label: "Regulació europea"
 ---
 
 <div class="page-hero">
-  <div class="breadcrumb">
-    <a href="/">Inici</a>
-    <span>›</span>
-    <span>Regulació europea</span>
-  </div>
+  {% include "breadcrumb.njk" %}
   <div class="hero-tag" style="margin-bottom:1.5rem;">Política i normativa</div>
   <h1>Regulació europea sobre <em>microplàstics</em></h1>
   <p class="lead">La Unió Europea és el bloc regulador més actiu del món en matèria de plàstics. Des del 2019, un conjunt de directives i reglaments progressius estan canviant radicalment les regles del joc.</p>
@@ -98,10 +96,10 @@ schema_type: "WebPage"
       <table class="data-table" style="min-width:600px;">
         <thead>
           <tr>
-            <th>Substància</th>
-            <th>Usos principals</th>
-            <th>Efectes documentats</th>
-            <th>Estat regulatori UE</th>
+            <th scope="col">Substància</th>
+            <th scope="col">Usos principals</th>
+            <th scope="col">Efectes documentats</th>
+            <th scope="col">Estat regulatori UE</th>
           </tr>
         </thead>
         <tbody>
@@ -163,29 +161,15 @@ schema_type: "WebPage"
   </div>
 </section>
 
+{% from "explore-card.njk" import exploreCard %}
 <section class="explore-more">
   <div class="section">
     <div class="section-label">Explora més</div>
     <h2>Aprofundeix en el tema</h2>
     <div class="explore-grid">
-      <a href="/com-reduir-els-microplastics/" class="explore-card">
-        <div class="explore-card-label">Acció</div>
-        <h3>Com reduir l'exposició</h3>
-        <p>Accions individuals i col·lectives per anar més lluny del que obliga la normativa.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/investigacio/" class="explore-card">
-        <div class="explore-card-label">Ciència</div>
-        <h3>La base científica</h3>
-        <p>Els estudis que han impulsat les decisions regulatòries europees.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/fonts-de-contaminacio/" class="explore-card">
-        <div class="explore-card-label">Origen</div>
-        <h3>Fonts de contaminació</h3>
-        <p>Quines fonts estan ja regulades i quines queden pendents de normativa.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
+      {{ exploreCard("/com-reduir-els-microplastics/", "Acció", "Com reduir l'exposició", "Accions individuals i col·lectives per anar més lluny del que obliga la normativa.") }}
+      {{ exploreCard("/investigacio/", "Ciència", "La base científica", "Els estudis que han impulsat les decisions regulatòries europees.") }}
+      {{ exploreCard("/fonts-de-contaminacio/", "Origen", "Fonts de contaminació", "Quines fonts estan ja regulades i quines queden pendents de normativa.") }}
     </div>
   </div>
 </section>

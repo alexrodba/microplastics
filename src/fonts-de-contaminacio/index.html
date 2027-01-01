@@ -4,14 +4,12 @@ title: "Fonts de contaminació per microplàstics: tèxtils, pneumàtics i més 
 description: "D'on provenen els microplàstics? Les sis fonts principals de contaminació: tèxtils sintètics, pneumàtics, residus plàstics, pintures, cosmètics i pellets industrials."
 keywords: "fonts microplastics, origen microplastics, teixits sinteticos microplastics, pneumatics microplastics, fonts contaminacio plastics"
 schema_type: "WebPage"
+breadcrumb:
+  - label: "Fonts de contaminació"
 ---
 
 <div class="page-hero">
-  <div class="breadcrumb">
-    <a href="/">Inici</a>
-    <span>›</span>
-    <span>Fonts de contaminació</span>
-  </div>
+  {% include "breadcrumb.njk" %}
   <div class="hero-tag" style="margin-bottom:1.5rem;">Origen</div>
   <h1>D'on provenen els <em>microplàstics?</em></h1>
   <p class="lead">La contaminació per microplàstics no té una sola causa. És el resultat acumulat de sis fonts principals que operen de forma silenciosa i contínua, moltes d'elles en el nostre dia a dia.</p>
@@ -124,29 +122,15 @@ schema_type: "WebPage"
   </div>
 </section>
 
+{% from "explore-card.njk" import exploreCard %}
 <section class="explore-more">
   <div class="section">
     <div class="section-label">Explora més</div>
     <h2>Aprofundeix en el tema</h2>
     <div class="explore-grid">
-      <a href="/tipus-de-microplastics/" class="explore-card">
-        <div class="explore-card-label">Tipologia</div>
-        <h3>Tipus de microplàstics</h3>
-        <p>La relació entre fonts i els tipus de microplàstics que generen.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/microplastics-a-catalunya/" class="explore-card">
-        <div class="explore-card-label">Local</div>
-        <h3>Microplàstics a Catalunya</h3>
-        <p>Com afecten les fonts de contaminació als Pirineus, les platges i la Mediterrània.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/regulacio-europea/" class="explore-card">
-        <div class="explore-card-label">Política</div>
-        <h3>Regulació europea</h3>
-        <p>Quines fonts ja estan regulades i quines normatives estan en curs.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
+      {{ exploreCard("/tipus-de-microplastics/", "Tipologia", "Tipus de microplàstics", "La relació entre fonts i els tipus de microplàstics que generen.") }}
+      {{ exploreCard("/microplastics-a-catalunya/", "Local", "Microplàstics a Catalunya", "Com afecten les fonts de contaminació als Pirineus, les platges i la Mediterrània.") }}
+      {{ exploreCard("/regulacio-europea/", "Política", "Regulació europea", "Quines fonts ja estan regulades i quines normatives estan en curs.") }}
     </div>
   </div>
 </section>

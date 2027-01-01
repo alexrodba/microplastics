@@ -4,14 +4,12 @@ title: "Com reduir els microplàstics: guia pràctica | microplastics.cat"
 description: "Guia per reduir l'exposició als microplàstics: accions individuals, alternatives de productes, filtres d'aigua i canvis d'hàbits. Pràctic i accionable."
 keywords: "com reduir microplastics, alternatives microplastics, filtrar microplastics aigua, roba sense microplastics"
 schema_type: "WebPage"
+breadcrumb:
+  - label: "Com reduir els microplàstics"
 ---
 
 <div class="page-hero">
-  <div class="breadcrumb">
-    <a href="/">Inici</a>
-    <span>›</span>
-    <span>Com reduir els microplàstics</span>
-  </div>
+  {% include "breadcrumb.njk" %}
   <div class="hero-tag" style="margin-bottom:1.5rem;">Acció</div>
   <h1>Com <em>reduir</em> els microplàstics</h1>
   <p class="lead">No podem eliminar completament l'exposició als microplàstics, però sí reduir-la significativament amb canvis concrets a la llar, la dieta i els hàbits de consum. Aquí tens la guia pràctica.</p>
@@ -133,10 +131,10 @@ schema_type: "WebPage"
       <table class="data-table" style="min-width:600px;">
         <thead>
           <tr>
-            <th>Producte actual</th>
-            <th>Problema</th>
-            <th>Alternativa</th>
-            <th>Impacte</th>
+            <th scope="col">Producte actual</th>
+            <th scope="col">Problema</th>
+            <th scope="col">Alternativa</th>
+            <th scope="col">Impacte</th>
           </tr>
         </thead>
         <tbody>
@@ -223,29 +221,15 @@ schema_type: "WebPage"
   </div>
 </section>
 
+{% from "explore-card.njk" import exploreCard %}
 <section class="explore-more">
   <div class="section">
     <div class="section-label">Explora més</div>
     <h2>Continua llegint</h2>
     <div class="explore-grid">
-      <a href="/microplastics-a-casa-meva/" class="explore-card">
-        <div class="explore-card-label">Pràctic</div>
-        <h3>Microplàstics a casa teva</h3>
-        <p>On es troben els microplàstics a la llar i quins productes en generen més al dia a dia.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/regulacio-europea/" class="explore-card">
-        <div class="explore-card-label">Política</div>
-        <h3>Regulació europea</h3>
-        <p>Quines lleis ja existeixen i quines estan en camí per regular els microplàstics a la UE.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/microplastics-en-el-cos-huma/" class="explore-card">
-        <div class="explore-card-label">Salut</div>
-        <h3>Efectes en la salut</h3>
-        <p>Per entendre per què és important reduir l'exposició: les dades científiques sobre l'impacte en la salut.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
+      {{ exploreCard("/microplastics-a-casa-meva/", "Pràctic", "Microplàstics a casa teva", "On es troben els microplàstics a la llar i quins productes en generen més al dia a dia.") }}
+      {{ exploreCard("/regulacio-europea/", "Política", "Regulació europea", "Quines lleis ja existeixen i quines estan en camí per regular els microplàstics a la UE.") }}
+      {{ exploreCard("/microplastics-en-el-cos-huma/", "Salut", "Efectes en la salut", "Per entendre per què és important reduir l'exposició: les dades científiques sobre l'impacte en la salut.") }}
     </div>
   </div>
 </section>

@@ -7,7 +7,7 @@ eleventyExcludeFromCollections: true
 {%- for page in collections.all %}
 {%- if not page.data.noindex %}
   <url>
-    <loc>https://microplastics.cat{{ page.url }}</loc>
+    <loc>{{ site.url }}{{ page.url }}</loc>
     {%- set _lastmod = page.data.date_modified or page.data.date_published %}
     {%- if _lastmod %}
     <lastmod>{{ _lastmod }}</lastmod>

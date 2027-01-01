@@ -9,16 +9,14 @@ keywords: "microplastics cardiovascular, microplastics arteries, microplastics i
 schema_type: "Article"
 og_title: "Microplàstics a les artèries: 4,5 vegades més risc cardiovascular"
 og_description: "NEJM 2024: pacients amb microplàstics a la placa arterial tenien un risc 4,53 vegades superior d'infart, ictus o mort als 34 mesos de seguiment."
+breadcrumb:
+  - label: "Blog"
+    url: "/blog/"
+  - label: "Microplàstics i risc cardiovascular"
 ---
 
 <div class="page-hero">
-  <div class="breadcrumb">
-    <a href="/">Inici</a>
-    <span>›</span>
-    <a href="/blog/">Blog</a>
-    <span>›</span>
-    <span>Microplàstics i risc cardiovascular</span>
-  </div>
+  {% include "breadcrumb.njk" %}
   <div class="hero-tag" style="margin-bottom:1.5rem;">Ciència</div>
   <h1>Microplàstics a les artèries: <em>4,5 vegades</em> més risc cardiovascular</h1>
   <p class="lead">L'estudi publicat al <em>New England Journal of Medicine</em> el 2024 és el primer a associar la presència de microplàstics en plaques arterials humanes amb outcomes clínics concrets: infart de miocardi, ictus o mort als 34 mesos de seguiment.</p>
@@ -37,7 +35,7 @@ og_description: "NEJM 2024: pacients amb microplàstics a la placa arterial teni
       <div>
         <div style="background:var(--bg3); border:1px solid var(--border); border-left:3px solid var(--accent); padding:1.5rem; border-radius:2px;">
           <div style="font-family:var(--mono); font-size:0.65rem; color:var(--accent); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:1rem;">Font original</div>
-          <p style="font-size:0.9rem; font-weight:600; margin-bottom:0.5rem;">Microplastics and Nanoplastics in Atheromas and Cardiovascular Events</p>
+          <p lang="en" style="font-size:0.9rem; font-weight:600; margin-bottom:0.5rem;">Microplastics and Nanoplastics in Atheromas and Cardiovascular Events</p>
           <p style="font-size:0.85rem; color:var(--mid); margin-bottom:0.5rem;"><strong>Autors:</strong> Marfella R, Prattichizzo F, Sardu C, et al. (Università della Campania)</p>
           <p style="font-size:0.85rem; color:var(--mid); margin-bottom:0.5rem;"><strong>Revista:</strong> New England Journal of Medicine</p>
           <p style="font-size:0.85rem; color:var(--mid); margin-bottom:1rem;"><strong>Any:</strong> 2024</p>
@@ -110,29 +108,15 @@ og_description: "NEJM 2024: pacients amb microplàstics a la placa arterial teni
   </div>
 </section>
 
+{% from "explore-card.njk" import exploreCard %}
 <section class="explore-more">
   <div class="section">
     <div class="section-label">Explora més</div>
     <h2>Aprofundeix en el tema</h2>
     <div class="explore-grid">
-      <a href="/microplastics-en-el-cos-huma/" class="explore-card">
-        <div class="explore-card-label">Salut</div>
-        <h3>Efectes en el cos humà</h3>
-        <p>Sang, placenta, cervell i ara artèries: tot el que sabem fins ara.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/blog/microplastics-al-cervell-2024/" class="explore-card">
-        <div class="explore-card-label">Article relacionat</div>
-        <h3>Microplàstics al cervell</h3>
-        <p>L'estudi de Nature Medicine (2024) sobre bioaccumulació al teixit cerebral.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/com-reduir-els-microplastics/" class="explore-card">
-        <div class="explore-card-label">Acció</div>
-        <h3>Com reduir l'exposició</h3>
-        <p>Accions concretes per minimitzar la ingesta de microplàstics al dia a dia.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
+      {{ exploreCard("/microplastics-en-el-cos-huma/", "Salut", "Efectes en el cos humà", "Sang, placenta, cervell i ara artèries: tot el que sabem fins ara.") }}
+      {{ exploreCard("/blog/microplastics-al-cervell-2024/", "Article relacionat", "Microplàstics al cervell", "L'estudi de Nature Medicine (2024) sobre bioaccumulació al teixit cerebral.") }}
+      {{ exploreCard("/com-reduir-els-microplastics/", "Acció", "Com reduir l'exposició", "Accions concretes per minimitzar la ingesta de microplàstics al dia a dia.") }}
     </div>
   </div>
 </section>

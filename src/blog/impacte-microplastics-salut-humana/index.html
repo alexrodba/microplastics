@@ -9,16 +9,14 @@ keywords: "microplastics salut humana, efectes microplastics cos, microplastics 
 schema_type: "Article"
 og_title: "L'abast total: micro i nanoplàstics afecten sis sistemes del cos"
 og_description: "Revisió sistemàtica 2024: l'exposició a micro i nanoplàstics s'associa a alteracions metabòliques, respiratòries, cardiovasculars, neuroendocrines, hepàtiques i renals."
+breadcrumb:
+  - label: "Blog"
+    url: "/blog/"
+  - label: "Impacte sobre la salut humana"
 ---
 
 <div class="page-hero">
-  <div class="breadcrumb">
-    <a href="/">Inici</a>
-    <span>›</span>
-    <a href="/blog/">Blog</a>
-    <span>›</span>
-    <span>Impacte sobre la salut humana</span>
-  </div>
+  {% include "breadcrumb.njk" %}
   <div class="hero-tag" style="margin-bottom:1.5rem;">Ciència</div>
   <h1>L'abast total: micro i nanoplàstics afecten <em>sis sistemes</em> del cos</h1>
   <p class="lead">Una revisió sistemàtica publicada el 2024 sintetitza les evidències disponibles sobre l'impacte dels micro i nanoplàstics en la salut humana. El panorama que emergeix és ampli: sis grans sistemes orgànics mostren alteracions associades a l'exposició.</p>
@@ -37,7 +35,7 @@ og_description: "Revisió sistemàtica 2024: l'exposició a micro i nanoplàstic
       <div>
         <div style="background:var(--bg3); border:1px solid var(--border); border-left:3px solid var(--accent); padding:1.5rem; border-radius:2px;">
           <div style="font-family:var(--mono); font-size:0.65rem; color:var(--accent); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:1rem;">Font original</div>
-          <p style="font-size:0.9rem; font-weight:600; margin-bottom:0.5rem;">Impacts of micro and nanoplastics on human health</p>
+          <p lang="en" style="font-size:0.9rem; font-weight:600; margin-bottom:0.5rem;">Impacts of micro and nanoplastics on human health</p>
           <p style="font-size:0.85rem; color:var(--mid); margin-bottom:0.5rem;"><strong>Autors:</strong> Ragab AR, et al.</p>
           <p style="font-size:0.85rem; color:var(--mid); margin-bottom:0.5rem;"><strong>Revista:</strong> Bulletin of the National Research Centre (Springer Nature)</p>
           <p style="font-size:0.85rem; color:var(--mid); margin-bottom:1rem;"><strong>Any:</strong> 2024</p>
@@ -132,29 +130,15 @@ og_description: "Revisió sistemàtica 2024: l'exposició a micro i nanoplàstic
   </div>
 </section>
 
+{% from "explore-card.njk" import exploreCard %}
 <section class="explore-more">
   <div class="section">
     <div class="section-label">Explora més</div>
     <h2>Aprofundeix en el tema</h2>
     <div class="explore-grid">
-      <a href="/microplastics-en-el-cos-huma/" class="explore-card">
-        <div class="explore-card-label">Salut</div>
-        <h3>Efectes en el cos humà</h3>
-        <p>La guia completa sobre microplàstics i salut: sang, placenta, cervell i més.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/blog/microplastics-risc-cardiovascular/" class="explore-card">
-        <div class="explore-card-label">Article relacionat</div>
-        <h3>Risc cardiovascular 4,5×</h3>
-        <p>L'estudi del NEJM que associa microplàstics arterials amb infart i ictus.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/investigacio/" class="explore-card">
-        <div class="explore-card-label">Ciència</div>
-        <h3>Papers científics clau</h3>
-        <p>Els estudis més citats sobre microplàstics, amb context metodològic.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
+      {{ exploreCard("/microplastics-en-el-cos-huma/", "Salut", "Efectes en el cos humà", "La guia completa sobre microplàstics i salut: sang, placenta, cervell i més.") }}
+      {{ exploreCard("/blog/microplastics-risc-cardiovascular/", "Article relacionat", "Risc cardiovascular 4,5×", "L'estudi del NEJM que associa microplàstics arterials amb infart i ictus.") }}
+      {{ exploreCard("/investigacio/", "Ciència", "Papers científics clau", "Els estudis més citats sobre microplàstics, amb context metodològic.") }}
     </div>
   </div>
 </section>

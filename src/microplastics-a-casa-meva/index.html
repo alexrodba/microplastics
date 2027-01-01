@@ -4,14 +4,12 @@ title: "Microplàstics a casa teva: on els trobes al dia a dia | microplastics.c
 description: "Guia pràctica: fonts de microplàstics a la cuina, el bany i l'armari. On ets més exposat —roba sintètica, envasos, catifes— i com reduir-ne el risc."
 keywords: "microplastics casa, microplastics llar, microplastics cuina, microplastics roba, exposicio microplastics"
 schema_type: "WebPage"
+breadcrumb:
+  - label: "Microplàstics a casa meva"
 ---
 
 <div class="page-hero">
-  <div class="breadcrumb">
-    <a href="/">Inici</a>
-    <span>›</span>
-    <span>Microplàstics a casa meva</span>
-  </div>
+  {% include "breadcrumb.njk" %}
   <div class="hero-tag" style="margin-bottom:1.5rem;">Vida quotidiana</div>
   <h1>Microplàstics <em>a casa teva</em></h1>
   <p class="lead">La llar és un dels principals punts d'exposició als microplàstics. Roba, envasos, cosmètics, pols domèstica... aquí tens el mapa complet de les fonts a cada racó de casa.</p>
@@ -127,29 +125,15 @@ schema_type: "WebPage"
   </div>
 </section>
 
+{% from "explore-card.njk" import exploreCard %}
 <section class="explore-more">
   <div class="section">
     <div class="section-label">Explora més</div>
     <h2>Aprofundeix en el tema</h2>
     <div class="explore-grid">
-      <a href="/com-reduir-els-microplastics/" class="explore-card">
-        <div class="explore-card-label">Acció</div>
-        <h3>Guia completa de reducció</h3>
-        <p>Taula d'alternatives de productes, accions col·lectives i filtratge d'aigüa.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/microplastics-en-el-cos-huma/" class="explore-card">
-        <div class="explore-card-label">Salut</div>
-        <h3>Efectes en el cos humà</h3>
-        <p>Per què és important reduir l'exposició: sang, placenta, cervell.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/tipus-de-microplastics/" class="explore-card">
-        <div class="explore-card-label">Tipologia</div>
-        <h3>Tipus de microplàstics</h3>
-        <p>Comprèn la diferència entre microesferes, microfibres, fragments i nanoplàstics.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
+      {{ exploreCard("/com-reduir-els-microplastics/", "Acció", "Guia completa de reducció", "Taula d'alternatives de productes, accions col·lectives i filtratge d'aigüa.") }}
+      {{ exploreCard("/microplastics-en-el-cos-huma/", "Salut", "Efectes en el cos humà", "Per què és important reduir l'exposició: sang, placenta, cervell.") }}
+      {{ exploreCard("/tipus-de-microplastics/", "Tipologia", "Tipus de microplàstics", "Comprèn la diferència entre microesferes, microfibres, fragments i nanoplàstics.") }}
     </div>
   </div>
 </section>

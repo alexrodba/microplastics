@@ -1,0 +1,79 @@
+{%- set pageUrl = site.url + page.url %}
+{%- set pageName = og_title or title %}
+{%- set isArticle = schema_type == "Article" %}
+{%- set schemaType = "BlogPosting" if (isArticle and "/blog/" in page.url) else schema_type %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "{{ site.url }}/#website",
+        "url": "{{ site.url }}/",
+        "name": "microplastics.cat",
+        "description": "Tot el que cal saber sobre els microplàstics",
+        "inLanguage": "ca"
+      }
+      {%- if schema_type %},
+      {
+        "@type": "{{ schemaType }}",
+        "@id": "{{ pageUrl }}#{{ schemaType | lower }}",
+        "url": "{{ pageUrl }}",
+        "name": {{ pageName | dump | safe }},
+        "description": {{ description | dump | safe }},
+        "inLanguage": "ca",
+        "isPartOf": { "@id": "{{ site.url }}/#website" }
+        {%- if breadcrumb and not isArticle %},
+        "breadcrumb": { "@id": "{{ pageUrl }}#breadcrumb" }
+        {%- endif %}
+        {%- if isArticle %},
+        "headline": {{ pageName | dump | safe }},
+        "image": "{{ site.url }}{{ og_image or '/assets/og-microplastics.png' }}",
+        "datePublished": "{{ date_published }}",
+        "dateModified": "{{ date_modified or date_published }}",
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "{{ pageUrl }}", "breadcrumb": { "@id": "{{ pageUrl }}#breadcrumb" } },
+        "author": { "@id": "{{ site.url }}/#organization" },
+        "publisher": { "@id": "{{ site.url }}/#organization" }
+        {%- endif %}
+      }
+      {%- endif %}
+      {%- if isArticle %},
+      {
+        "@type": "Organization",
+        "@id": "{{ site.url }}/#organization",
+        "name": "microplastics.cat",
+        "url": "{{ site.url }}/",
+        "logo": { "@type": "ImageObject", "url": "{{ site.url }}/assets/og-microplastics-square.png" }
+      }
+      {%- endif %}
+      {%- if breadcrumb %},
+      {
+        "@type": "BreadcrumbList",
+        "@id": "{{ pageUrl }}#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inici", "item": "{{ site.url }}/" }
+          {%- for item in breadcrumb %},
+          { "@type": "ListItem", "position": {{ loop.index + 1 }}, "name": {{ item.label | dump | safe }}, "item": "{{ site.url }}{{ item.url or page.url }}" }
+          {%- endfor %}
+        ]
+      }
+      {%- endif %}
+      {%- if faq %},
+      {
+        "@type": "FAQPage",
+        "@id": "{{ pageUrl }}#faq",
+        "isPartOf": { "@id": "{{ site.url }}/#website" },
+        "mainEntity": [
+          {%- for item in faq %}
+          {
+            "@type": "Question",
+            "name": {{ item.q | dump | safe }},
+            "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | dump | safe }} }
+          }{% if not loop.last %},{% endif %}
+          {%- endfor %}
+        ]
+      }
+      {%- endif %}
+    ]
+  }
+  </script>

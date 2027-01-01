@@ -9,8 +9,10 @@ Generat amb [Eleventy](https://www.11ty.dev/) i publicat a GitHub Pages.
 ```
 microplastics/
 ├── src/                          # Fonts del lloc (input d'Eleventy)
-│   ├── _layouts/base.njk         # Plantilla comuna: <head>, SEO, JSON-LD, nav, footer
-│   ├── index.html                # Pàgina principal (inclou el formulari de la newsletter)
+│   ├── _layouts/base.njk         # Plantilla comuna: <head>, SEO, nav, footer
+│   ├── _includes/                # Peces compartides: JSON-LD, fil d'Ariadna, targetes i formulari
+│   ├── _data/site.json           # Adreça del lloc
+│   ├── index.html                # Pàgina principal
 │   ├── <seccio>/index.html       # Pàgines principals (què són, salut, regulació…)
 │   ├── blog/                     # Índex del blog i un directori per article
 │   ├── referencies/              # Bibliografia consolidada
@@ -18,7 +20,7 @@ microplastics/
 │   ├── feed.njk                  # Genera /feed.xml (Atom)
 │   ├── sitemap.njk               # Genera /sitemap.xml
 │   ├── llms.txt, robots.txt, favicon.ico
-│   └── assets/                   # CSS, fonts, imatges, icones i la guia PDF
+│   └── assets/                   # CSS, JavaScript, fonts, imatges, icones i la guia PDF
 ├── drafts/                       # Esborranys d'articles (no es publiquen)
 ├── scripts/
 │   ├── check_site.py             # Comprovacions del lloc generat
@@ -77,18 +79,18 @@ Sense mise, amb la versió de Node de `.nvmrc`: `npm ci`, `npm start`, `npm run 
 L'índex del blog es manté a mà. Per publicar un esborrany de `drafts/`:
 
 1. Verifica totes les marques `[VERIFICAR]` i les fonts de l'esborrany.
-2. Crea `src/blog/<slug>/index.html` seguint l'estructura d'un article existent. Al front matter, afegeix-hi `date`, `date_published` (format `"AAAA-MM-DD"`), `tags: post` i `schema_type: "Article"` perquè aparegui al feed, al sitemap i a l'esquema `BlogPosting`.
+2. Crea `src/blog/<slug>/index.html` seguint l'estructura d'un article existent. Al front matter, afegeix-hi `breadcrumb` (el fil d'Ariadna), `date`, `date_published` (format `"AAAA-MM-DD"`), `tags: post` i `schema_type: "Article"` perquè aparegui al feed, al sitemap i a l'esquema `BlogPosting`.
 3. Afegeix l'article a `src/blog/index.html` i a `src/llms.txt`.
 4. Si cita estudis nous, afegeix-los a `src/referencies/index.html`.
 5. Executa `mise run test`.
 
 ## Newsletter
 
-El formulari de subscripció és a `src/index.html` i envia les dades a [Acumbamail](https://acumbamail.com) (llista amb doble opt-in). La Content-Security-Policy de `base.njk` permet `form-action` i `connect-src` cap a `acumbamail.com`; si canvies de proveïdor, actualitza-la.
+El formulari de subscripció és a `src/_includes/newsletter-form.njk`, surt a la pàgina principal i al blog, i envia les dades a [Acumbamail](https://acumbamail.com) (llista amb doble opt-in). La Content-Security-Policy de `base.njk` permet `form-action` i `connect-src` cap a `acumbamail.com`; si canvies de proveïdor, actualitza-la.
 
 ## Domini
 
 - El domini personalitzat configurat a GitHub Pages és `www.microplastics.cat` (Settings → Pages), amb HTTPS forçat. Com que el desplegament es fa amb GitHub Actions, no cal cap fitxer `CNAME` al repositori.
 - DNS al registrador:
   - `www` → CNAME `alexrodba.github.io`
-  - Domini arrel `microplastics.cat` → registres A de GitHub Pages: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (i els AAAA `2606:50c0:8000::153` a `2606:50c0:8003::153`). Així GitHub redirigeix el domini arrel cap a `www`.
+  - Domini arrel `microplastics.cat` → registres A de GitHub Pages: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (i els AAAA `2606:50c0:8000::153` a `2606:50c0:8003::153`). Així GitHub redirigeix el domini arrel cap a `www`, però només per HTTP: el certificat HTTPS només cobreix `www`. Per això totes les adreces del lloc (`src/_data/site.json`, `robots.txt` i `llms.txt`) porten `www`.

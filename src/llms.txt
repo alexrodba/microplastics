@@ -6,28 +6,28 @@ Microplàstics.cat és un lloc web sense ànim de lucre que divulga coneixement 
 
 ## Pàgines principals
 
-- [Inici](https://microplastics.cat/): Introducció als microplàstics, estadístiques clau i visió general del problema.
-- [Què són els microplàstics?](https://microplastics.cat/que-son-els-microplastics/): Definició, cronologia històrica, tipus (primaris i secundaris) i preguntes freqüents.
-- [Tipus de microplàstics](https://microplastics.cat/tipus-de-microplastics/): Classificació detallada per mida, origen i composició química.
-- [Fonts de contaminació](https://microplastics.cat/fonts-de-contaminacio/): D'on provenen els microplàstics: tèxtils, pneumàtics, envasos, cosmètics, etc.
-- [Microplàstics en el cos humà](https://microplastics.cat/microplastics-en-el-cos-huma/): Evidència científica sobre la presència de microplàstics a la sang, pulmons, placenta i cervell.
-- [Microplàstics a casa meva](https://microplastics.cat/microplastics-a-casa-meva/): Fonts d'exposició domèstica i consells per reduir-la.
-- [Microplàstics a Catalunya](https://microplastics.cat/microplastics-a-catalunya/): Situació específica a Catalunya: estudis locals, rius, platges i regulació autonòmica.
-- [Regulació europea](https://microplastics.cat/regulacio-europea/): Marc legal de la UE sobre microplàstics, restriccions REACH i directiva d'envasos.
-- [Com reduir els microplàstics](https://microplastics.cat/com-reduir-els-microplastics/): Guia pràctica amb canvis d'hàbits, alternatives als plàstics i acció col·lectiva.
-- [Investigació](https://microplastics.cat/investigacio/): Recull d'estudis científics i projectes de recerca rellevants.
-- [Referències](https://microplastics.cat/referencies/): Bibliografia consolidada de tots els estudis científics citats al lloc, amb autors, revista, any i enllaç al paper original (DOI).
+- [Inici](https://www.microplastics.cat/): Introducció als microplàstics, estadístiques clau i visió general del problema.
+- [Què són els microplàstics?](https://www.microplastics.cat/que-son-els-microplastics/): Definició, cronologia històrica, tipus (primaris i secundaris) i preguntes freqüents.
+- [Tipus de microplàstics](https://www.microplastics.cat/tipus-de-microplastics/): Classificació detallada per mida, origen i composició química.
+- [Fonts de contaminació](https://www.microplastics.cat/fonts-de-contaminacio/): D'on provenen els microplàstics: tèxtils, pneumàtics, envasos, cosmètics, etc.
+- [Microplàstics en el cos humà](https://www.microplastics.cat/microplastics-en-el-cos-huma/): Evidència científica sobre la presència de microplàstics a la sang, pulmons, placenta i cervell.
+- [Microplàstics a casa meva](https://www.microplastics.cat/microplastics-a-casa-meva/): Fonts d'exposició domèstica i consells per reduir-la.
+- [Microplàstics a Catalunya](https://www.microplastics.cat/microplastics-a-catalunya/): Situació específica a Catalunya: estudis locals, rius, platges i regulació autonòmica.
+- [Regulació europea](https://www.microplastics.cat/regulacio-europea/): Marc legal de la UE sobre microplàstics, restriccions REACH i directiva d'envasos.
+- [Com reduir els microplàstics](https://www.microplastics.cat/com-reduir-els-microplastics/): Guia pràctica amb canvis d'hàbits, alternatives als plàstics i acció col·lectiva.
+- [Investigació](https://www.microplastics.cat/investigacio/): Recull d'estudis científics i projectes de recerca rellevants.
+- [Referències](https://www.microplastics.cat/referencies/): Bibliografia consolidada de tots els estudis científics citats al lloc, amb autors, revista, any i enllaç al paper original (DOI).
 
 ## Blog
 
-- [Impacte dels microplàstics en la salut humana](https://microplastics.cat/blog/impacte-microplastics-salut-humana/): Revisió de l'evidència científica sobre efectes en la salut.
-- [Microplàstics i risc cardiovascular](https://microplastics.cat/blog/microplastics-risc-cardiovascular/): Estudi sobre la relació entre microplàstics i malalties del cor.
-- [Microplàstics i trombosi cerebral](https://microplastics.cat/blog/microplastics-i-trombosi-cerebral/): Investigació sobre microplàstics en plaques arterials i risc d'ictus.
-- [Microplàstics al cervell (2024)](https://microplastics.cat/blog/microplastics-al-cervell-2024/): Descobriments recents sobre acumulació de microplàstics al teixit cerebral.
-- [IA per detectar microplàstics](https://microplastics.cat/blog/ia-per-detectar-microplastics/): Com la intel·ligència artificial ajuda a identificar i quantificar microplàstics.
-- [On comprar sense plàstics a Barcelona](https://microplastics.cat/blog/on-comprar-sense-plastics-barcelona/): Guia de botigues a granel i opcions sostenibles a Barcelona.
+- [Impacte dels microplàstics en la salut humana](https://www.microplastics.cat/blog/impacte-microplastics-salut-humana/): Revisió de l'evidència científica sobre efectes en la salut.
+- [Microplàstics i risc cardiovascular](https://www.microplastics.cat/blog/microplastics-risc-cardiovascular/): Estudi sobre la relació entre microplàstics i malalties del cor.
+- [Microplàstics i trombosi cerebral](https://www.microplastics.cat/blog/microplastics-i-trombosi-cerebral/): Estudi sobre com els microplàstics a la sang bloquegen capil·lars cerebrals i redueixen el flux sanguini.
+- [Microplàstics al cervell (2024)](https://www.microplastics.cat/blog/microplastics-al-cervell-2024/): Descobriments recents sobre acumulació de microplàstics al teixit cerebral.
+- [IA per detectar microplàstics](https://www.microplastics.cat/blog/ia-per-detectar-microplastics/): Com la intel·ligència artificial ajuda a identificar i quantificar microplàstics.
+- [On comprar sense plàstics a Barcelona](https://www.microplastics.cat/blog/on-comprar-sense-plastics-barcelona/): Guia de botigues a granel i opcions sostenibles a Barcelona.
 
 ## Optional
 
-- [Política de privacitat](https://microplastics.cat/politica-de-privacitat/): Informació sobre protecció de dades i cookies.
-- [Transparència](https://microplastics.cat/transparencia/): Finançament del projecte (personal, sense ànim de lucre), política de dades d'usuari i compromisos editorials.
+- [Política de privacitat](https://www.microplastics.cat/politica-de-privacitat/): Informació sobre protecció de dades i cookies.
+- [Transparència](https://www.microplastics.cat/transparencia/): Finançament del projecte (personal, sense ànim de lucre), política de dades d'usuari i compromisos editorials.

@@ -7,6 +7,8 @@
   --surface:  #1a2426;
   --border:   #1e2d30;
   --accent:   #00c4a7;
+  --accent-hover: #00dfc0;
+  --on-accent: var(--bg);
   --accent2:  #ff6b35;
   --dim:      #4a6568;
   --mid:      #7a9699;
@@ -26,17 +28,6 @@ body {
   font-size: 17px;
   line-height: 1.7;
   overflow-x: hidden;
-}
-
-/* ── NOISE OVERLAY ── */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  opacity: 0.025;
-  pointer-events: none;
-  z-index: 999;
 }
 
 /* ── SCROLLBAR ── */
@@ -100,7 +91,7 @@ body > nav {
 
 .nav-links .nav-cta:hover {
   background: var(--accent);
-  color: #0a0e0f;
+  color: var(--on-accent);
 }
 
 @media (max-width: 700px) {
@@ -171,7 +162,7 @@ p {
 }
 
 a { color: var(--accent); }
-a:hover { color: #00dfc0; }
+a:hover { color: var(--accent-hover); }
 
 strong { color: var(--head); font-weight: 600; }
 
@@ -253,7 +244,7 @@ strong { color: var(--head); font-weight: 600; }
   align-items: center;
   gap: 0.75rem;
   background: var(--accent);
-  color: #0a0e0f;
+  color: var(--on-accent);
   font-family: var(--mono);
   font-size: 0.8rem;
   font-weight: 500;
@@ -266,8 +257,8 @@ strong { color: var(--head); font-weight: 600; }
 }
 
 .hero-cta:hover {
-  background: #00dfc0;
-  color: #0a0e0f;
+  background: var(--accent-hover);
+  color: var(--on-accent);
   transform: translateY(-1px);
 }
 
@@ -415,14 +406,14 @@ strong { color: var(--head); font-weight: 600; }
   margin-bottom: -1px;
 }
 
-.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab-btn[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
 .tab-btn:hover { color: var(--text); }
 
-.tab-panel { display: none; }
-.tab-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+.tab-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+.tab-panel[hidden] { display: none; }
 
 @media (max-width: 768px) {
-  .tab-panel.active { grid-template-columns: 1fr; }
+  .tab-panel { grid-template-columns: 1fr; }
 }
 
 .impact-text p { font-size: 1rem; }
@@ -646,7 +637,6 @@ strong { color: var(--head); font-weight: 600; }
   font-size: 0.85rem;
   padding: 0.85rem 1.25rem;
   border-radius: 2px;
-  outline: none;
   transition: border-color 0.2s;
 }
 
@@ -655,7 +645,7 @@ strong { color: var(--head); font-weight: 600; }
 
 .newsletter-form button {
   background: var(--accent);
-  color: #0a0e0f;
+  color: var(--on-accent);
   font-family: var(--mono);
   font-size: 0.78rem;
   font-weight: 500;
@@ -668,7 +658,7 @@ strong { color: var(--head); font-weight: 600; }
   transition: all 0.2s;
 }
 
-.newsletter-form button:hover { background: #00dfc0; transform: translateY(-1px); }
+.newsletter-form button:hover { background: var(--accent-hover); transform: translateY(-1px); }
 
 .newsletter-note {
   font-family: var(--mono);
@@ -1019,15 +1009,6 @@ footer {
   margin-bottom: 1rem;
 }
 
-.page footer {
-  border-top: 1px solid var(--border);
-  padding: 2rem 0;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
 /* Highlight box variant used in long-form pages */
 .page .highlight-box {
   border: 1px solid var(--border);
@@ -1220,7 +1201,7 @@ footer {
   top: -4rem;
   z-index: 200;
   background: var(--accent);
-  color: #0a0e0f;
+  color: var(--on-accent);
   font-family: var(--mono);
   font-size: 0.8rem;
   letter-spacing: 0.05em;
@@ -1231,6 +1212,14 @@ footer {
 }
 .skip-link:focus { top: 1rem; }
 main:focus { outline: none; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Són dins de capses amb overflow: hidden, que tallarien un contorn exterior. */
+.toc summary:focus-visible { outline-offset: -3px; }
 
 /* ── ENLLAÇOS A ARTICLES RELACIONATS DEL BLOG ── */
 .related-link {
@@ -1326,10 +1315,5 @@ main:focus { outline: none; }
   /* Les barres d'escala s'omplen a l'instant, sense animació de creixement */
   .scale-bar {
     transition: none !important;
-  }
-
-  /* Aturem les animacions decoratives en bucle */
-  .float-particle {
-    animation: none !important;
   }
 }

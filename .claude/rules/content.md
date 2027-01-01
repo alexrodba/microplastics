@@ -32,7 +32,7 @@ Readers use this site to make decisions about their health. Trust is all it has.
 Only when the owner asks.
 
 1. Resolve every `[VERIFICAR]` mark and check every source of the draft.
-2. Create `src/blog/<slug>/index.html` with the structure of an existing article. Its front matter needs `date`, `date_published` (`"YYYY-MM-DD"`), `tags: post` and `schema_type: "Article"`: they put it in the feed, the sitemap and the structured data.
+2. Create `src/blog/<slug>/index.html` with the structure of an existing article. Its front matter needs `breadcrumb`, `date`, `date_published` (`"YYYY-MM-DD"`), `tags: post` and `schema_type: "Article"`: they put it in the feed, the sitemap and the structured data.
 3. Add the article to `src/blog/index.html` and to `src/llms.txt`.
 4. Add any newly cited study to `src/referencies/index.html`.
 5. Run `mise run test`.

@@ -4,14 +4,12 @@ title: "Microplàstics al cos humà: sang, placenta i cervell | microplastics.ca
 description: "Com afecten els microplàstics la salut humana? Estudis sobre la seva presència en sang, placenta, pulmons i cervell. Mecanismes d'entrada i efectes documentats."
 keywords: "microplastics cos huma, microplastics sang, microplastics placenta, microplastics cervell, salut microplastics"
 schema_type: "WebPage"
+breadcrumb:
+  - label: "Microplàstics al cos humà"
 ---
 
 <div class="page-hero">
-  <div class="breadcrumb">
-    <a href="/">Inici</a>
-    <span>›</span>
-    <span>Microplàstics al cos humà</span>
-  </div>
+  {% include "breadcrumb.njk" %}
   <div class="hero-tag" style="margin-bottom:1.5rem;">Salut humana</div>
   <h1>Microplàstics al <em>cos humà</em></h1>
   <p class="lead">S'han trobat en la sang, els pulmons, la placenta, el cervell i la llet materna. La investigació científica sobre els efectes en la salut humana avança ràpid i les troballes són preocupants.</p>
@@ -110,16 +108,16 @@ schema_type: "WebPage"
 
 <section class="section">
   <div class="section-label">Efectes documentats</div>
-  <h2>Què sabem sobre els <em>efectes en la salut</em></h2>
+  <h2 id="efectes-titol">Què sabem sobre els <em>efectes en la salut</em></h2>
   <p>La investigació sobre l'impacte dels microplàstics en la salut humana és activa però relativament jove. El que sí coneixem és la seva presència ubiqua i alguns mecanismes de dany cel·lular. Els efectes a llarg termini de l'exposició crònica encara s'estan estudiant.</p>
 
-  <div class="impact-tabs" style="margin-top:2rem;">
-    <button class="tab-btn active" data-tab="inflamacio">Inflamació</button>
-    <button class="tab-btn" data-tab="hormonal">Disrupció hormonal</button>
-    <button class="tab-btn" data-tab="cardiovascular">Risc cardiovascular</button>
+  <div class="impact-tabs" role="tablist" aria-labelledby="efectes-titol" style="margin-top:2rem;">
+    <button type="button" class="tab-btn" id="tab-button-inflamacio" role="tab" aria-controls="tab-inflamacio" aria-selected="true">Inflamació</button>
+    <button type="button" class="tab-btn" id="tab-button-hormonal" role="tab" aria-controls="tab-hormonal" aria-selected="false" tabindex="-1">Disrupció hormonal</button>
+    <button type="button" class="tab-btn" id="tab-button-cardiovascular" role="tab" aria-controls="tab-cardiovascular" aria-selected="false" tabindex="-1">Risc cardiovascular</button>
   </div>
 
-  <div class="tab-panel active" id="tab-inflamacio">
+  <div class="tab-panel" id="tab-inflamacio" role="tabpanel" aria-labelledby="tab-button-inflamacio" tabindex="0">
     <div class="impact-text">
       <p>La presència de cossos estranys en teixits activa el sistema immunitari i genera una resposta inflamatòria. Quan l'exposició és crònica, la inflamació es manté en el temps i pot danyar teixits i òrgans.</p>
       <p>Estudis in vitro i en animals mostren que els microplàstics generen <strong>estrès oxidatiu</strong> (acumulació de radicals lliures) i <strong>inflamació crònica de baix grau</strong> que s'associa a malalties cròniques com la diabetis tipus 2, malalties cardiovasculars i alguns tipus de càncer.</p>
@@ -133,7 +131,7 @@ schema_type: "WebPage"
     </ul>
   </div>
 
-  <div class="tab-panel" id="tab-hormonal">
+  <div class="tab-panel" id="tab-hormonal" role="tabpanel" aria-labelledby="tab-button-hormonal" tabindex="0" hidden>
     <div class="impact-text">
       <p>Els additius químics dels plàstics —especialment els <strong>ftalats</strong> i el <strong>bisfenol A (BPA)</strong>— actuen com a <em>disruptors endocrins</em>: mimètics hormonals que interfereixen amb el sistema hormonal humà.</p>
       <p>Aquests compostos poden alterar la producció, transport i funció d'hormones sexuals, tiroidees i corticosteroides, amb efectes especialment greus durant el desenvolupament fetal i la infància.</p>
@@ -147,7 +145,7 @@ schema_type: "WebPage"
     </ul>
   </div>
 
-  <div class="tab-panel" id="tab-cardiovascular">
+  <div class="tab-panel" id="tab-cardiovascular" role="tabpanel" aria-labelledby="tab-button-cardiovascular" tabindex="0" hidden>
     <div class="impact-text">
       <p>L'estudi publicat al <em>New England Journal of Medicine</em> el 2024 és el primer a establir una associació entre microplàstics i malaltia cardiovascular en humans. Pacients amb microplàstics (PE o PVC) a les plaques ateroscleròtiques tenien un risc 4,5 vegades superior d'infart, ictus o mort.</p>
       <p>Es creu que els microplàstics acceleren la formació de plaques, causen inflamació local i poden desestabilitzar plaques existents, augmentant el risc de ruptura.</p>
@@ -187,40 +185,17 @@ schema_type: "WebPage"
   </div>
 </section>
 
+{% from "explore-card.njk" import exploreCard %}
 <section class="explore-more">
   <div class="section">
     <div class="section-label">Explora més</div>
     <h2>Aprofundeix en el tema</h2>
     <div class="explore-grid">
-      <a href="/com-reduir-els-microplastics/" class="explore-card">
-        <div class="explore-card-label">Acció</div>
-        <h3>Com reduir l'exposició</h3>
-        <p>Guia pràctica amb accions concretes per minimitzar la ingesta de microplàstics al dia a dia.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/investigacio/" class="explore-card">
-        <div class="explore-card-label">Ciència</div>
-        <h3>Papers i investigació</h3>
-        <p>Resum dels estudis científics més rellevants sobre microplàstics i salut humana.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/microplastics-a-casa-meva/" class="explore-card">
-        <div class="explore-card-label">Pràctic</div>
-        <h3>Microplàstics a casa teva</h3>
-        <p>On es troben els microplàstics a la llar i quins productes en generen més.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
+      {{ exploreCard("/com-reduir-els-microplastics/", "Acció", "Com reduir l'exposició", "Guia pràctica amb accions concretes per minimitzar la ingesta de microplàstics al dia a dia.") }}
+      {{ exploreCard("/investigacio/", "Ciència", "Papers i investigació", "Resum dels estudis científics més rellevants sobre microplàstics i salut humana.") }}
+      {{ exploreCard("/microplastics-a-casa-meva/", "Pràctic", "Microplàstics a casa teva", "On es troben els microplàstics a la llar i quins productes en generen més.") }}
     </div>
   </div>
 </section>
 
-<script>
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-    });
-  });
-</script>
+<script type="module" src="/assets/js/tabs.js"></script>
