@@ -9,16 +9,14 @@ keywords: "microplastics cervell, nanoplastics cervell, estudi Nature Medicine 2
 schema_type: "Article"
 og_title: "Microplàstics al cervell humà: l'estudi de 2024 confirma l'acumulació"
 og_description: "Nature Medicine 2024: nanoplàstics al cervell en concentracions 7–30 vegades superiors a les d'altres òrgans, i un 50% més altes el 2024 que el 2016."
+breadcrumb:
+  - label: "Blog"
+    url: "/blog/"
+  - label: "Microplàstics al cervell"
 ---
 
 <div class="page-hero">
-  <div class="breadcrumb">
-    <a href="/">Inici</a>
-    <span>›</span>
-    <a href="/blog/">Blog</a>
-    <span>›</span>
-    <span>Microplàstics al cervell</span>
-  </div>
+  {% include "breadcrumb.njk" %}
   <div class="hero-tag" style="margin-bottom:1.5rem;">Ciència</div>
   <h1>Microplàstics al <em>cervell humà</em>: el que ens diu l'estudi de 2024</h1>
   <p class="lead">Un equip de la Universitat de Nou Mèxic ha trobat nanoplàstics de polietilè al teixit cerebral humà en concentracions molt superiors a les de qualsevol altre òrgan analitzat, i les concentracions han augmentat un 50% entre 2016 i 2024.</p>
@@ -37,7 +35,7 @@ og_description: "Nature Medicine 2024: nanoplàstics al cervell en concentracion
       <div>
         <div style="background:var(--bg3); border:1px solid var(--border); border-left:3px solid var(--accent); padding:1.5rem; border-radius:2px;">
           <div style="font-family:var(--mono); font-size:0.65rem; color:var(--accent); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:1rem;">Font original</div>
-          <p style="font-size:0.9rem; font-weight:600; margin-bottom:0.5rem;">Bioaccumulation of microplastics in decedent human brains</p>
+          <p lang="en" style="font-size:0.9rem; font-weight:600; margin-bottom:0.5rem;">Bioaccumulation of microplastics in decedent human brains</p>
           <p style="font-size:0.85rem; color:var(--mid); margin-bottom:0.5rem;"><strong>Autors:</strong> Campen MJ, Babu P, et al. — University of New Mexico</p>
           <p style="font-size:0.85rem; color:var(--mid); margin-bottom:0.5rem;"><strong>Revista:</strong> Nature Medicine</p>
           <p style="font-size:0.85rem; color:var(--mid); margin-bottom:1rem;"><strong>Any:</strong> 2024</p>
@@ -105,29 +103,15 @@ og_description: "Nature Medicine 2024: nanoplàstics al cervell en concentracion
   </div>
 </section>
 
+{% from "explore-card.njk" import exploreCard %}
 <section class="explore-more">
   <div class="section">
     <div class="section-label">Explora més</div>
     <h2>Aprofundeix en el tema</h2>
     <div class="explore-grid">
-      <a href="/microplastics-en-el-cos-huma/" class="explore-card">
-        <div class="explore-card-label">Salut</div>
-        <h3>Efectes en el cos humà</h3>
-        <p>Sang, placenta, cervell: tot el que sabem sobre microplàstics i salut.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/investigacio/" class="explore-card">
-        <div class="explore-card-label">Ciència</div>
-        <h3>Papers científics clau</h3>
-        <p>Els estudis més rellevants sobre microplàstics, amb context i metodologia.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/com-reduir-els-microplastics/" class="explore-card">
-        <div class="explore-card-label">Acció</div>
-        <h3>Com reduir l'exposició</h3>
-        <p>Accions concretes per minimitzar la ingesta de microplàstics al dia a dia.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
+      {{ exploreCard("/microplastics-en-el-cos-huma/", "Salut", "Efectes en el cos humà", "Sang, placenta, cervell: tot el que sabem sobre microplàstics i salut.") }}
+      {{ exploreCard("/investigacio/", "Ciència", "Papers científics clau", "Els estudis més rellevants sobre microplàstics, amb context i metodologia.") }}
+      {{ exploreCard("/com-reduir-els-microplastics/", "Acció", "Com reduir l'exposició", "Accions concretes per minimitzar la ingesta de microplàstics al dia a dia.") }}
     </div>
   </div>
 </section>

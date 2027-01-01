@@ -1,0 +1,11 @@
+<nav class="breadcrumb" aria-label="Fil d'Ariadna"{% if breadcrumbStyle %} style="{{ breadcrumbStyle }}"{% endif %}>
+    <a href="/">Inici</a>
+    {%- for item in breadcrumb %}
+    <span aria-hidden="true">›</span>
+    {%- if item.url %}
+    <a href="{{ item.url }}">{{ item.label }}</a>
+    {%- else %}
+    <span aria-current="page">{{ item.label }}</span>
+    {%- endif %}
+    {%- endfor %}
+  </nav>

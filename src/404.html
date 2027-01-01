@@ -13,29 +13,15 @@ noindex: true
   <p style="margin-top:2rem;"><a href="/" class="hero-cta">Torna a l'inici →</a></p>
 </div>
 
+{% from "explore-card.njk" import exploreCard %}
 <section class="explore-more">
   <div class="section">
     <div class="section-label">Continguts principals</div>
     <h2>Per on <em>començar</em></h2>
     <div class="explore-grid">
-      <a href="/que-son-els-microplastics/" class="explore-card">
-        <div class="explore-card-label">Bàsics</div>
-        <h3>Què són els microplàstics</h3>
-        <p>Definició, tipus, cronologia i preguntes freqüents.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/microplastics-en-el-cos-huma/" class="explore-card">
-        <div class="explore-card-label">Salut</div>
-        <h3>Efectes en el cos humà</h3>
-        <p>Sang, placenta, cervell: què diu l'evidència científica.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/blog/" class="explore-card">
-        <div class="explore-card-label">Actualitat</div>
-        <h3>Blog</h3>
-        <p>Estudis comentats, novetats i consells pràctics.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
+      {{ exploreCard("/que-son-els-microplastics/", "Bàsics", "Què són els microplàstics", "Definició, tipus, cronologia i preguntes freqüents.") }}
+      {{ exploreCard("/microplastics-en-el-cos-huma/", "Salut", "Efectes en el cos humà", "Sang, placenta, cervell: què diu l'evidència científica.") }}
+      {{ exploreCard("/blog/", "Actualitat", "Blog", "Estudis comentats, novetats i consells pràctics.") }}
     </div>
   </div>
 </section>

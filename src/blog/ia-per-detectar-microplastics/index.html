@@ -9,16 +9,14 @@ keywords: "intel·ligència artificial microplastics, machine learning microplas
 schema_type: "Article"
 og_title: "Intel·ligència artificial per detectar microplàstics amb precisió"
 og_description: "Frontiers 2025: l'IA i les xarxes neuronals convolucionals permeten detectar i classificar microplàstics al medi ambient de forma automàtica, ràpida i escalable."
+breadcrumb:
+  - label: "Blog"
+    url: "/blog/"
+  - label: "IA per detectar microplàstics"
 ---
 
 <div class="page-hero">
-  <div class="breadcrumb">
-    <a href="/">Inici</a>
-    <span>›</span>
-    <a href="/blog/">Blog</a>
-    <span>›</span>
-    <span>IA per detectar microplàstics</span>
-  </div>
+  {% include "breadcrumb.njk" %}
   <div class="hero-tag" style="margin-bottom:1.5rem;">Tecnologia</div>
   <h1>Intel·ligència artificial per detectar microplàstics <em>amb precisió</em></h1>
   <p class="lead">Una revisió de 2025 documenta com els algorismes d'aprenentatge automàtic, i especialment les xarxes neuronals convolucionals, estan transformant la capacitat de detectar, identificar i quantificar microplàstics al medi ambient amb una velocitat i escala impossibles amb els mètodes tradicionals.</p>
@@ -37,7 +35,7 @@ og_description: "Frontiers 2025: l'IA i les xarxes neuronals convolucionals perm
       <div>
         <div style="background:var(--bg3); border:1px solid var(--border); border-left:3px solid var(--accent); padding:1.5rem; border-radius:2px;">
           <div style="font-family:var(--mono); font-size:0.65rem; color:var(--accent); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:1rem;">Font original</div>
-          <p style="font-size:0.9rem; font-weight:600; margin-bottom:0.5rem;">Advances in machine learning for the detection and characterization of microplastics in the environment</p>
+          <p lang="en" style="font-size:0.9rem; font-weight:600; margin-bottom:0.5rem;">Advances in machine learning for the detection and characterization of microplastics in the environment</p>
           <p style="font-size:0.85rem; color:var(--mid); margin-bottom:0.5rem;"><strong>Autors:</strong> Diverses institucions internacionals</p>
           <p style="font-size:0.85rem; color:var(--mid); margin-bottom:0.5rem;"><strong>Revista:</strong> Frontiers in Environmental Science</p>
           <p style="font-size:0.85rem; color:var(--mid); margin-bottom:1rem;"><strong>Any:</strong> 2025</p>
@@ -121,29 +119,15 @@ og_description: "Frontiers 2025: l'IA i les xarxes neuronals convolucionals perm
   </div>
 </section>
 
+{% from "explore-card.njk" import exploreCard %}
 <section class="explore-more">
   <div class="section">
     <div class="section-label">Explora més</div>
     <h2>Aprofundeix en el tema</h2>
     <div class="explore-grid">
-      <a href="/investigacio/" class="explore-card">
-        <div class="explore-card-label">Ciència</div>
-        <h3>Papers científics clau</h3>
-        <p>Els estudis de referència sobre microplàstics, amb context metodològic.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/que-son-els-microplastics/" class="explore-card">
-        <div class="explore-card-label">Fonaments</div>
-        <h3>Què són els microplàstics</h3>
-        <p>La guia completa: definició, mides, tipus i on es troben.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/blog/impacte-microplastics-salut-humana/" class="explore-card">
-        <div class="explore-card-label">Article relacionat</div>
-        <h3>Impacte sobre sis sistemes</h3>
-        <p>La revisió que documenta l'abast total dels microplàstics sobre el cos humà.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
+      {{ exploreCard("/investigacio/", "Ciència", "Papers científics clau", "Els estudis de referència sobre microplàstics, amb context metodològic.") }}
+      {{ exploreCard("/que-son-els-microplastics/", "Fonaments", "Què són els microplàstics", "La guia completa: definició, mides, tipus i on es troben.") }}
+      {{ exploreCard("/blog/impacte-microplastics-salut-humana/", "Article relacionat", "Impacte sobre sis sistemes", "La revisió que documenta l'abast total dels microplàstics sobre el cos humà.") }}
     </div>
   </div>
 </section>

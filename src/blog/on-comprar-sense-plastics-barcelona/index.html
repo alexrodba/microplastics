@@ -9,16 +9,14 @@ keywords: "comprar sense plastics Barcelona, botigues zero waste Barcelona, comp
 schema_type: "Article"
 og_title: "On comprar sense plàstics a Barcelona: guia de botigues zero waste"
 og_description: "Linverd, Granel, Yes Future, 4eco i més: les botigues de Barcelona on pots comprar a granel, reomplir envasos i sortir sense plàstics d'un sol ús."
+breadcrumb:
+  - label: "Blog"
+    url: "/blog/"
+  - label: "Comprar sense plàstics a Barcelona"
 ---
 
 <div class="page-hero">
-  <div class="breadcrumb">
-    <a href="/">Inici</a>
-    <span>›</span>
-    <a href="/blog/">Blog</a>
-    <span>›</span>
-    <span>Comprar sense plàstics a Barcelona</span>
-  </div>
+  {% include "breadcrumb.njk" %}
   <div class="hero-tag" style="margin-bottom:1.5rem;">Consells · Barcelona</div>
   <h1>On comprar sense plàstics a Barcelona: <em>guia de botigues zero waste</em></h1>
   <p class="lead">Si vius a Barcelona i vols reduir el teu consum de plàstics, la bona notícia és que la ciutat compta amb una xarxa de botigues especialitzades més àmplia del que sembla. La mala notícia és que la majoria de la gent no les coneix. Aquesta guia vol canviar això.</p>
@@ -214,29 +212,15 @@ og_description: "Linverd, Granel, Yes Future, 4eco i més: les botigues de Barce
   </div>
 </section>
 
+{% from "explore-card.njk" import exploreCard %}
 <section class="explore-more">
   <div class="section">
     <div class="section-label">Explora més</div>
     <h2>Aprofundeix en el tema</h2>
     <div class="explore-grid">
-      <a href="/com-reduir-els-microplastics/" class="explore-card">
-        <div class="explore-card-label">Acció</div>
-        <h3>Com reduir els microplàstics</h3>
-        <p>Guia pràctica completa amb les accions de major impacte real.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/microplastics-a-casa-meva/" class="explore-card">
-        <div class="explore-card-label">Llar</div>
-        <h3>Microplàstics a casa</h3>
-        <p>Les fonts de microplàstics a la llar i com minimitzar-les.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/microplastics-en-el-cos-huma/" class="explore-card">
-        <div class="explore-card-label">Salut</div>
-        <h3>Efectes en el cos humà</h3>
-        <p>Per entendre per què val la pena reduir l'exposició.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
+      {{ exploreCard("/com-reduir-els-microplastics/", "Acció", "Com reduir els microplàstics", "Guia pràctica completa amb les accions de major impacte real.") }}
+      {{ exploreCard("/microplastics-a-casa-meva/", "Llar", "Microplàstics a casa", "Les fonts de microplàstics a la llar i com minimitzar-les.") }}
+      {{ exploreCard("/microplastics-en-el-cos-huma/", "Salut", "Efectes en el cos humà", "Per entendre per què val la pena reduir l'exposició.") }}
     </div>
   </div>
 </section>

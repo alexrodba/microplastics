@@ -13,11 +13,5 @@ export default defineConfig({
     'no-trailing-whitespace': 'off',
     'prefer-tbody': 'off',
     'void-style': 'off',
-    // Broken by current pages.
-    'aria-label-misuse': 'warn',
-    'input-attributes': 'warn',
-    'no-implicit-button-type': 'warn',
-    'unique-landmark': 'warn',
-    'valid-autocomplete': 'warn',
   },
 });

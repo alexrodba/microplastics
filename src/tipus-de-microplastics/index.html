@@ -4,16 +4,14 @@ title: "Tipus de microplàstics: microesferes, microfibres, fragments i més | m
 description: "Guia completa dels sis tipus principals de microplàstics: microesferes, microfibres, fragments, pellets, escumes i nanoplàstics. Orígens i riscos principals."
 keywords: "tipus microplastics, microesferes, microfibres, fragments plastics, pellets, nanoplastics, escumes plastics"
 schema_type: "WebPage"
+breadcrumb:
+  - label: "Què són"
+    url: "/que-son-els-microplastics/"
+  - label: "Tipus"
 ---
 
 <div class="page-hero">
-  <div class="breadcrumb">
-    <a href="/">Inici</a>
-    <span>›</span>
-    <a href="/que-son-els-microplastics/">Què són</a>
-    <span>›</span>
-    <span>Tipus</span>
-  </div>
+  {% include "breadcrumb.njk" %}
   <div class="hero-tag" style="margin-bottom:1.5rem;">Tipologia</div>
   <h1>Els sis <em>tipus</em> de microplàstics</h1>
   <p class="lead">No tots els microplàstics són iguals. Cada tipus té un origen diferent, una mida característica i un risc específic. Conèixer-los és el primer pas per entendre el problema i reduir-ne l'impacte.</p>
@@ -27,11 +25,11 @@ schema_type: "WebPage"
       <table class="data-table" style="min-width:560px;">
         <thead>
           <tr>
-            <th>Tipus</th>
-            <th>Mida</th>
-            <th>Forma</th>
-            <th>Origen principal</th>
-            <th>% estimat als oceans</th>
+            <th scope="col">Tipus</th>
+            <th scope="col">Mida</th>
+            <th scope="col">Forma</th>
+            <th scope="col">Origen principal</th>
+            <th scope="col">% estimat als oceans</th>
           </tr>
         </thead>
         <tbody>
@@ -178,29 +176,15 @@ schema_type: "WebPage"
   </div>
 </section>
 
+{% from "explore-card.njk" import exploreCard %}
 <section class="explore-more">
   <div class="section">
     <div class="section-label">Explora més</div>
     <h2>Aprofundeix en el tema</h2>
     <div class="explore-grid">
-      <a href="/fonts-de-contaminacio/" class="explore-card">
-        <div class="explore-card-label">Origen</div>
-        <h3>Fonts de contaminació</h3>
-        <p>D'on venen cada un dels tipus: tèxtils, pneumàtics, cosmètics, pintures i pellets industrials.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/microplastics-en-el-cos-huma/" class="explore-card">
-        <div class="explore-card-label">Salut</div>
-        <h3>Efectes en el cos humà</h3>
-        <p>Com cada tipus afecta la salut: sang, placenta, cervell i sistema endocrí.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/que-son-els-microplastics/" class="explore-card">
-        <div class="explore-card-label">Fonaments</div>
-        <h3>Què són els microplàstics</h3>
-        <p>Definició, cronologia i ubiqüitat. El punt de partida per entendre el problema.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
+      {{ exploreCard("/fonts-de-contaminacio/", "Origen", "Fonts de contaminació", "D'on venen cada un dels tipus: tèxtils, pneumàtics, cosmètics, pintures i pellets industrials.") }}
+      {{ exploreCard("/microplastics-en-el-cos-huma/", "Salut", "Efectes en el cos humà", "Com cada tipus afecta la salut: sang, placenta, cervell i sistema endocrí.") }}
+      {{ exploreCard("/que-son-els-microplastics/", "Fonaments", "Què són els microplàstics", "Definició, cronologia i ubiqüitat. El punt de partida per entendre el problema.") }}
     </div>
   </div>
 </section>

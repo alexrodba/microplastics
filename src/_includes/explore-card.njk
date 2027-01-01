@@ -1,0 +1,6 @@
+{% macro exploreCard(href, label, title, text) %}<a href="{{ href }}" class="explore-card">
+        <div class="explore-card-label">{{ label | safe }}</div>
+        <h3>{{ title | safe }}</h3>
+        <p>{{ text | safe }}</p>
+        <span class="explore-card-arrow">Llegir →</span>
+      </a>{% endmacro %}

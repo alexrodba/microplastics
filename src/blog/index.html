@@ -4,14 +4,12 @@ title: "Blog sobre microplàstics: novetats, ciència i consells | microplastics
 description: "Articles sobre microplàstics: novetats científiques, regulació europea i notícies de Catalunya. Descobreix els últims estudis i consells pràctics. En català."
 keywords: "blog microplastics, novetats microplastics, articles microplastics, noticies plastics"
 schema_type: "Blog"
+breadcrumb:
+  - label: "Blog"
 ---
 
 <div class="page-hero">
-  <div class="breadcrumb">
-    <a href="/">Inici</a>
-    <span>›</span>
-    <span>Blog</span>
-  </div>
+  {% include "breadcrumb.njk" %}
   <div class="hero-tag" style="margin-bottom:1.5rem;">Actualitat</div>
   <h1>Blog: <em>novetats i articles</em></h1>
   <p class="lead">Articles curts sobre novetats científiques, regulació, consells pràctics i notícies de Catalunya. Actualitzat quan hi ha alguna cosa important a dir.</p>
@@ -110,90 +108,29 @@ schema_type: "Blog"
   </div>
 </section>
 
-<!-- NEWSLETTER -->
 <section class="newsletter-section" id="newsletter">
   <div class="section">
     <div class="newsletter-inner reveal">
       <div class="section-label" style="justify-content: center;">Mantén-te informat</div>
       <h2>Rep els nous articles</h2>
       <p>Un correu al mes. Novetats científiques, regulació europea, i accions concretes que pots prendre. Sense spam, sense cessions de dades.</p>
-      <form action="https://acumbamail.com/newform/subscribe/oxEK4ktFGBrvaWmxiDJqDC/62147/"
-            method="post"
-            class="newsletter-form"
-            id="newsletter-form">
-        <input type="email" name="email_1"
-               placeholder="el.teu@correu.cat" required autocomplete="email"
-               aria-label="Adreça de correu electrònic" />
-        <button type="submit" id="nl-btn">Subscriu-me</button>
-        <!-- Spam honeypot fields — do not remove -->
-        <input type="text"     name="a1277065c" tabindex="-1" value=""   style="position:absolute;left:-4900px;" aria-hidden="true" autocomplete="off"/>
-        <input type="email"    name="b1277065c" tabindex="-1" value=""   style="position:absolute;left:-5000px;" aria-hidden="true" autocomplete="off"/>
-        <input type="checkbox" name="c1277065c" tabindex="-1"            style="position:absolute;left:-5100px;" aria-hidden="true" autocomplete="off"/>
-        <input type="hidden" name="ok_redirect" value="">
-      </form>
-      <label class="gdpr-label">
-        <input type="checkbox" id="nl-gdpr" />
-        <span>He llegit i accepto la <a href="/politica-de-privacitat/">política de privacitat</a>. Consento que el meu correu s'emmagatzemi a Acumbamail per rebre la newsletter.</span>
-      </label>
-      <div id="nl-message" class="nl-message" aria-live="polite"></div>
+      {% include "newsletter-form.njk" %}
       <p class="newsletter-note">Protegit per doble opt-in · Pots donar-te de baixa en qualsevol moment · RGPD compliant</p>
     </div>
   </div>
 </section>
 
+{% from "explore-card.njk" import exploreCard %}
 <section class="explore-more">
   <div class="section">
     <div class="section-label">Explora el site</div>
     <h2>Mentre esperes els articles</h2>
     <div class="explore-grid">
-      <a href="/que-son-els-microplastics/" class="explore-card">
-        <div class="explore-card-label">Fonaments</div>
-        <h3>Què són els microplàstics</h3>
-        <p>La guia completa: definició, cronologia i FAQ.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/microplastics-en-el-cos-huma/" class="explore-card">
-        <div class="explore-card-label">Salut</div>
-        <h3>Efectes en el cos humà</h3>
-        <p>Sang, placenta, cervell: tot el que sabem fins ara.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
-      <a href="/com-reduir-els-microplastics/" class="explore-card">
-        <div class="explore-card-label">Acció</div>
-        <h3>Com reduir-los</h3>
-        <p>Guia pràctica amb accions de gran impacte.</p>
-        <span class="explore-card-arrow">Llegir →</span>
-      </a>
+      {{ exploreCard("/que-son-els-microplastics/", "Fonaments", "Què són els microplàstics", "La guia completa: definició, cronologia i FAQ.") }}
+      {{ exploreCard("/microplastics-en-el-cos-huma/", "Salut", "Efectes en el cos humà", "Sang, placenta, cervell: tot el que sabem fins ara.") }}
+      {{ exploreCard("/com-reduir-els-microplastics/", "Acció", "Com reduir-los", "Guia pràctica amb accions de gran impacte.") }}
     </div>
   </div>
 </section>
 
-<script>
-  // ── NEWSLETTER — Acumbamail fetch ──
-  document.getElementById('newsletter-form').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const gdpr = document.getElementById('nl-gdpr');
-    const msg  = document.getElementById('nl-message');
-    const btn  = document.getElementById('nl-btn');
-    if (!gdpr.checked) {
-      msg.textContent = "Has d'acceptar la política de privacitat per continuar.";
-      msg.className = 'nl-message error';
-      return;
-    }
-    btn.disabled = true;
-    msg.textContent = '';
-    msg.className = 'nl-message';
-    const data = new FormData(this);
-    fetch(this.action, { method: 'POST', body: data, mode: 'no-cors' })
-      .then(() => {
-        msg.textContent = "Gràcies! Revisa el teu correu per confirmar la subscripció.";
-        msg.className = 'nl-message success';
-        this.reset();
-        btn.disabled = false;
-      })
-      .catch(() => {
-        msg.textContent = "Alguna cosa ha anat malament. Torna-ho a intentar.";
-        msg.className = 'nl-message error';
-        btn.disabled = false;
-      });
-</script>
+<script type="module" src="/assets/js/newsletter.js"></script>

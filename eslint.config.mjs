@@ -31,6 +31,10 @@ export default defineConfig([
     languageOptions: { globals: globals.node },
   },
   {
+    files: ['src/assets/js/**/*.js'],
+    languageOptions: { globals: globals.browser },
+  },
+  {
     // Browser tests run callbacks inside the page, so they use both sets.
     files: ['tests/**/*.mjs'],
     languageOptions: { globals: globals.browser },

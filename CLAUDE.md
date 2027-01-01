@@ -15,7 +15,7 @@ The live site https://www.microplastics.cat: a non-profit, evidence-based site i
 
 - `src/<section>/index.html`: one folder per page, in Catalan. `src/index.html` is the home page.
 - `src/blog/`: the blog index, kept by hand, and one folder per article.
-- `src/_layouts/base.njk`: the layout of every page: metadata, structured data, security policy, menu and footer.
+- `src/_layouts/base.njk`: the layout of every page: metadata, security policy, menu and footer. `src/_includes/` holds the shared parts: structured data, breadcrumb, cards and newsletter form.
 - `src/feed.njk` and `src/sitemap.njk`: generate `/feed.xml` and `/sitemap.xml`.
 - `src/llms.txt`, `src/robots.txt` and `src/assets/`: published as they are.
 - `drafts/`: articles waiting for verification. Not published.
