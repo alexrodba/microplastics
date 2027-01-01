@@ -1,0 +1,22 @@
+min_version: 2.0.0
+
+pre-commit:
+  skip:
+    - merge
+    - rebase
+  parallel: true
+  jobs:
+    - name: lint
+      glob: '*.{js,mjs}'
+      run: mise run lint:staged {staged_files}
+      stage_fixed: true
+    - name: lint-html
+      # In lefthook, * also crosses folders, and **/ would skip the pages right inside src/.
+      glob: 'src/*.html'
+      run: mise run lint:staged:html {staged_files}
+
+pre-push:
+  jobs:
+    # The browser tests stay in CI, which runs on every pull request.
+    - name: check
+      run: mise run check

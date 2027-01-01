@@ -20,25 +20,56 @@ microplastics/
 │   ├── llms.txt, robots.txt, favicon.ico
 │   └── assets/                   # CSS, fonts, imatges, icones i la guia PDF
 ├── drafts/                       # Esborranys d'articles (no es publiquen)
-├── scripts/check_site.py         # Comprovacions del lloc generat
+├── scripts/
+│   ├── check_site.py             # Comprovacions del lloc generat
+│   └── serve-site.mjs            # Servidor del lloc generat, per a les proves
+├── tests/e2e/                    # Proves de navegador (Playwright) sobre el lloc generat
+├── mise.toml, lefthook.yml       # Tasques de desenvolupament i hooks de Git
+├── CLAUDE.md, .claude/           # Normes del projecte per a Claude Code
 └── .github/workflows/
     ├── static.yml                # Build + desplegament a GitHub Pages (push a main)
-    └── check.yml                 # Build + comprovacions a cada pull request
+    └── check.yml                 # Lint, build, comprovacions i proves a cada pull request
 ```
 
 ## Desenvolupament local
 
+Cal tenir [mise](https://mise.jdx.dev/), que instal·la les versions exactes de Node (`.nvmrc`), Python (`.python-version`) i lefthook. Si fas servir Claude Code, també cal [jq](https://jqlang.org/). El primer cop:
+
 ```bash
-npm install
-npm start            # servidor local a http://localhost:8080 amb recàrrega
-npm run build        # genera el lloc a _site/
-python3 scripts/check_site.py _site   # mateixes comprovacions que la CI
+mise trust
+mise install
+mise run setup       # dependències, navegador de proves i hooks de Git
 ```
+
+I per treballar-hi:
+
+```bash
+mise run dev         # servidor local a http://localhost:8080 amb recàrrega
+mise run lint        # revisa el JavaScript i l'HTML
+mise run test        # genera el lloc i passa totes les comprovacions i proves
+```
+
+Altres tasques:
+
+| Tasca | Què fa |
+| --- | --- |
+| `mise run build` | Genera el lloc a `_site/`, sense publicar-lo |
+| `mise run preview` | Serveix el lloc generat a http://localhost:4173 |
+| `mise run check` | Genera el lloc i en comprova l'HTML, els enllaços, el JSON-LD i els XML, en pocs segons |
+| `mise run lint:fix` | Corregeix el format del JavaScript |
+| `mise run ci` | El mateix que la CI |
+
+En fer un commit es revisen els fitxers modificats, i en fer un push es genera i es comprova el lloc. Si `mise run setup` avisa que no ha pogut instal·lar els hooks perquè Git té configurat `core.hooksPath`, la resta funciona igual.
+
+Sense mise, amb la versió de Node de `.nvmrc`: `npm ci`, `npm start`, `npm run build`, `npm run check` i `npm test`.
 
 ## Desplegament
 
 - Cada push a `main` executa `static.yml`: construeix el lloc amb Eleventy i publica `_site/` a GitHub Pages.
-- Cada pull request a `main` executa `check.yml`: construeix el lloc i comprova que el JSON-LD és vàlid, que no hi ha enllaços interns trencats ni àncores inexistents, que cada pàgina té un sol `<main>` i que `feed.xml` i `sitemap.xml` són XML vàlid.
+- Cada pull request a `main` executa `check.yml`, que no publica res:
+  - revisa el JavaScript i l'HTML, també amb regles d'accessibilitat;
+  - construeix el lloc i comprova que el JSON-LD és vàlid, que no hi ha enllaços interns trencats ni àncores inexistents, que cada pàgina té un sol `<main>` i que `feed.xml` i `sitemap.xml` són XML vàlid;
+  - prova el lloc generat en un navegador, en pantalla d'escriptori i de mòbil.
 - Treballa sempre en una branca i obre un pull request; no facis push directe a `main`.
 
 ## Publicar un article del blog
@@ -46,9 +77,10 @@ python3 scripts/check_site.py _site   # mateixes comprovacions que la CI
 L'índex del blog es manté a mà. Per publicar un esborrany de `drafts/`:
 
 1. Verifica totes les marques `[VERIFICAR]` i les fonts de l'esborrany.
-2. Crea `src/blog/<slug>/index.html` seguint l'estructura d'un article existent. Al front matter, afegeix-hi `date`, `date_published` (format `"AAAA-MM-DD"`) i `tags: post` perquè aparegui al feed, al sitemap i a l'esquema `BlogPosting`.
+2. Crea `src/blog/<slug>/index.html` seguint l'estructura d'un article existent. Al front matter, afegeix-hi `date`, `date_published` (format `"AAAA-MM-DD"`), `tags: post` i `schema_type: "Article"` perquè aparegui al feed, al sitemap i a l'esquema `BlogPosting`.
 3. Afegeix l'article a `src/blog/index.html` i a `src/llms.txt`.
 4. Si cita estudis nous, afegeix-los a `src/referencies/index.html`.
+5. Executa `mise run test`.
 
 ## Newsletter
 

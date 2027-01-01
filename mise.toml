@@ -1,0 +1,59 @@
+[settings]
+# Node comes from .nvmrc and Python from .python-version, the files the GitHub workflows also read.
+idiomatic_version_file_enable_tools = ["node", "python"]
+
+[tools]
+lefthook = "2.3.3"
+
+[tasks.setup]
+description = "Fresh clone to ready: dependencies, test browser, Git hooks"
+run = """
+set -e
+npm ci
+npx playwright install chromium
+lefthook install || echo "WARNING: lefthook did not install the Git hooks. Read the message above."
+"""
+
+[tasks.dev]
+description = "Site on http://localhost:8080, reloading on change"
+raw = true
+run = "npm start"
+
+# CI runs these package.json scripts directly; the tasks are the development entry point.
+[tasks.lint]
+description = "Lint the JavaScript and the HTML of the whole project"
+run = "npm run lint"
+
+[tasks."lint:fix"]
+description = "Lint the JavaScript and fix what can be fixed"
+run = "npm run lint:js -- --fix"
+
+[tasks."lint:staged"]
+description = "Lint and fix the JavaScript files passed as arguments"
+# For the pre-commit hook. mise appends trailing arguments to the command.
+run = "npx eslint --fix --no-warn-ignored"
+
+[tasks."lint:staged:html"]
+description = "Lint the HTML files passed as arguments"
+run = "npx html-validate"
+
+[tasks.check]
+description = "Build the site and check its HTML, links, structured data and XML, in seconds"
+run = ["npm run build", "npm run check"]
+
+[tasks.test]
+description = "Build the site and run every check and browser test on it"
+run = ["npm run build", "npm run check", "npm test"]
+
+[tasks.build]
+description = "Build the site into _site/ without publishing it"
+run = "npm run build"
+
+[tasks.preview]
+description = "Serve the built site on http://localhost:4173"
+raw = true
+run = "npm run preview"
+
+[tasks.ci]
+description = "Run locally what CI runs"
+run = ["npm run lint", "npm run build", "npm run check", "npm test"]
