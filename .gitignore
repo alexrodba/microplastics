@@ -2,4 +2,22 @@ node_modules
 _site
 .next
 out
-.claude/worktrees/
+.DS_Store
+
+# Test output
+/playwright-report
+/test-results
+
+# Local environment
+.env
+.env.*
+
+# Personal tool settings
+mise.local.toml
+lefthook-local.yml
+
+# Claude Code: only the shared rules, hook and settings are committed
+.claude/*
+!.claude/hooks/
+!.claude/rules/
+!.claude/settings.json

@@ -3,10 +3,22 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "npx @11ty/eleventy",
-    "start": "npx @11ty/eleventy --serve --incremental"
+    "build": "eleventy",
+    "start": "eleventy --serve --incremental",
+    "preview": "node scripts/serve-site.mjs _site 4173",
+    "lint": "npm run lint:js && npm run lint:html",
+    "lint:js": "eslint .",
+    "lint:html": "html-validate 'src/**/*.html'",
+    "check": "html-validate '_site/**/*.html' && python3 scripts/check_site.py _site",
+    "test": "playwright test"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.0.0"
+    "@11ty/eleventy": "^3.0.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@stylistic/eslint-plugin": "^6.1.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "html-validate": "^11.30.0"
   }
 }
