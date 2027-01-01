@@ -1,0 +1,23 @@
+// Every address the site publishes, with its main heading. The 404 page is not one of them.
+export const PUBLISHED_PAGES = [
+  { path: '/', heading: 'Els microplàstics ja formen part de nosaltres' },
+  { path: '/que-son-els-microplastics/', heading: 'Què són els microplàstics?' },
+  { path: '/tipus-de-microplastics/', heading: 'Els sis tipus de microplàstics' },
+  { path: '/fonts-de-contaminacio/', heading: 'D\'on provenen els microplàstics?' },
+  { path: '/microplastics-en-el-cos-huma/', heading: 'Microplàstics al cos humà' },
+  { path: '/microplastics-a-casa-meva/', heading: 'Microplàstics a casa teva' },
+  { path: '/microplastics-a-catalunya/', heading: 'Microplàstics a Catalunya' },
+  { path: '/regulacio-europea/', heading: 'Regulació europea sobre microplàstics' },
+  { path: '/com-reduir-els-microplastics/', heading: 'Com reduir els microplàstics' },
+  { path: '/investigacio/', heading: 'La investigació científica sobre microplàstics' },
+  { path: '/referencies/', heading: 'Referències i bibliografia' },
+  { path: '/transparencia/', heading: 'Transparència' },
+  { path: '/politica-de-privacitat/', heading: 'Política de Privacitat' },
+  { path: '/blog/', heading: 'Blog: novetats i articles' },
+  { path: '/blog/microplastics-risc-cardiovascular/', heading: 'Microplàstics a les artèries: 4,5 vegades més risc cardiovascular' },
+  { path: '/blog/impacte-microplastics-salut-humana/', heading: 'L\'abast total: micro i nanoplàstics afecten sis sistemes del cos' },
+  { path: '/blog/microplastics-i-trombosi-cerebral/', heading: 'Com els microplàstics bloquegen els capil·lars cerebrals' },
+  { path: '/blog/microplastics-al-cervell-2024/', heading: 'Microplàstics al cervell humà: el que ens diu l\'estudi de 2024' },
+  { path: '/blog/ia-per-detectar-microplastics/', heading: 'Intel·ligència artificial per detectar microplàstics amb precisió' },
+  { path: '/blog/on-comprar-sense-plastics-barcelona/', heading: 'On comprar sense plàstics a Barcelona: guia de botigues zero waste' },
+];
