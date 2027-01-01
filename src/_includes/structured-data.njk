@@ -23,7 +23,7 @@
         "description": {{ description | dump | safe }},
         "inLanguage": "ca",
         "isPartOf": { "@id": "{{ site.url }}/#website" }
-        {%- if breadcrumb and not isArticle %},
+        {%- if breadcrumb and schema_type == "WebPage" %},
         "breadcrumb": { "@id": "{{ pageUrl }}#breadcrumb" }
         {%- endif %}
         {%- if isArticle %},

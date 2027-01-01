@@ -10,10 +10,12 @@ const showMessage = (text, type) => {
   message.className = `nl-message ${type}`.trim();
 };
 
+consent.addEventListener('change', () => consent.removeAttribute('aria-invalid'));
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  consent.setAttribute('aria-invalid', String(!consent.checked));
   if (!consent.checked) {
+    consent.setAttribute('aria-invalid', 'true');
     showMessage('Has d\'acceptar la política de privacitat per continuar.', 'error');
     return;
   }

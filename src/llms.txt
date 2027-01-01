@@ -20,9 +20,10 @@ Microplàstics.cat és un lloc web sense ànim de lucre que divulga coneixement 
 
 ## Blog
 
+- [Blog](https://www.microplastics.cat/blog/): Articles curts sobre novetats científiques, regulació, consells pràctics i notícies de Catalunya.
 - [Impacte dels microplàstics en la salut humana](https://www.microplastics.cat/blog/impacte-microplastics-salut-humana/): Revisió de l'evidència científica sobre efectes en la salut.
 - [Microplàstics i risc cardiovascular](https://www.microplastics.cat/blog/microplastics-risc-cardiovascular/): Estudi sobre la relació entre microplàstics i malalties del cor.
-- [Microplàstics i trombosi cerebral](https://www.microplastics.cat/blog/microplastics-i-trombosi-cerebral/): Estudi sobre com els microplàstics a la sang bloquegen capil·lars cerebrals i redueixen el flux sanguini.
+- [Microplàstics i trombosi cerebral](https://www.microplastics.cat/blog/microplastics-i-trombosi-cerebral/): Estudi sobre com els microplàstics a la sang bloquegen capil·lars cerebrals i redueixen el flux sanguini, en models animals.
 - [Microplàstics al cervell (2024)](https://www.microplastics.cat/blog/microplastics-al-cervell-2024/): Descobriments recents sobre acumulació de microplàstics al teixit cerebral.
 - [IA per detectar microplàstics](https://www.microplastics.cat/blog/ia-per-detectar-microplastics/): Com la intel·ligència artificial ajuda a identificar i quantificar microplàstics.
 - [On comprar sense plàstics a Barcelona](https://www.microplastics.cat/blog/on-comprar-sense-plastics-barcelona/): Guia de botigues a granel i opcions sostenibles a Barcelona.

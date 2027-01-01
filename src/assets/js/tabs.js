@@ -22,6 +22,8 @@ const targetIndex = (key, index) => {
 tabs.forEach((tab, index) => {
   tab.addEventListener('click', () => selectTab(tab));
   tab.addEventListener('keydown', (e) => {
+    // Alt or Cmd with an arrow is the browser's own shortcut for Back and Forward.
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     const target = targetIndex(e.key, index);
     if (target === null) return;
     e.preventDefault();
